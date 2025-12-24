@@ -1,0 +1,371 @@
+@font-face{
+  font-family:"DSEG7";
+  src:url("/static/fonts/DSEG7Modern-Bold.woff") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --bg:#0b0b0f;
+  --card:#15151c;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --line:#2a2a33;
+}
+
+html,body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Yu Gothic","Meiryo",sans-serif;
+}
+
+.app{
+  max-width:520px;
+  margin:0 auto;
+  padding:14px;
+}
+
+.app-header h1{
+  margin:10px 0 14px;
+  text-align:center;
+  font-size:30px;
+  font-weight:800;
+}
+
+.section{ margin:10px 0 16px; }
+
+.section-title{
+  font-size:14px;
+  font-weight:700;
+  margin:10px 2px;
+  opacity:.9;
+}
+
+.hint{
+  text-align:center;
+  opacity:.7;
+  font-size:12px;
+  margin:10px 0 24px;
+}
+
+/* ===== 入力 ===== */
+
+.topbar{
+  background:var(--card);
+  border-radius:18px;
+  padding:12px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+
+.topcell{
+  background:#1b1b24;
+  border-radius:16px;
+  padding:10px 10px 12px;
+  border:1px solid rgba(255,255,255,.04);
+  min-width:0;
+}
+
+.toplabel{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+  margin-bottom:6px;
+}
+
+.green{color:#22c55e;}
+.red{color:#ef4444;}
+.amber{color:#f59e0b;}
+
+.counter{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:2px solid rgba(255,255,255,.25);
+  padding:10px 4px;
+  outline:none;
+  box-shadow:none;
+  font-size:22px;
+  text-align:right;
+  transition:border-color .2s ease;
+}
+
+.counter:focus{ border-bottom-width:3px; }
+
+.counter.total{ border-bottom-color:#22c55e; }
+.counter.big{ border-bottom-color:#ef4444; }
+.counter.reg{ border-bottom-color:#f59e0b; }
+
+.digital{
+  font-family:"DSEG7","Orbitron",monospace;
+  letter-spacing:1px;
+}
+
+.digital.total{ color:#22c55e; text-shadow:0 0 8px rgba(34,197,94,.7); }
+.digital.big{ color:#ef4444; text-shadow:0 0 8px rgba(239,68,68,.7); }
+.digital.reg{ color:#f59e0b; text-shadow:0 0 8px rgba(245,158,11,.7); }
+
+.counter::placeholder{ color:rgba(255,255,255,.3); }
+
+/* 数値入力の上下矢印削除 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{
+  -webkit-appearance:none;
+  margin:0;
+}
+input[type="number"]{ -moz-appearance:textfield; }
+
+/* ===== 機種セレクト ===== */
+
+.machine-row{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+}
+
+.machine-label{
+  font-size:12px;
+  color:var(--muted);
+  width:40px;
+  flex:0 0 40px;
+}
+
+select#machine{
+  flex:1;
+  width:100%;
+  min-width:0;
+  background:transparent;
+  color:#fff;
+  border:none;
+  border-bottom:2px solid rgba(255,255,255,.25);
+  padding:10px 28px 10px 4px;
+  font-size:18px;
+  font-weight:600;
+  outline:none;
+  appearance:none;
+}
+
+select#machine:focus{
+  border-bottom-color:#60a5fa;
+  border-bottom-width:3px;
+}
+
+.machine-row::after{
+  content:"▾";
+  position:absolute;
+  right:6px;
+  bottom:12px;
+  font-size:14px;
+  color:rgba(255,255,255,.6);
+  pointer-events:none;
+}
+
+select#machine option{
+  background:#111827;
+  color:#fff;
+}
+
+/* ===== 結果パネル ===== */
+
+.panel{
+  background:var(--card);
+  border-radius:18px;
+  padding:14px;
+  padding-bottom:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.04);
+  max-width:100%;
+}
+
+.panel-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  align-items:stretch;
+  min-width:0;
+}
+
+/* ===== 左右カード（固定高さを完全廃止） ===== */
+
+.gauge-wrap,
+.pie-wrap{
+  background:#1b1b24;
+  border-radius:16px;
+  padding:12px;
+  padding-bottom:26px;
+  border:1px solid rgba(255,255,255,.04);
+  min-width:0;
+  height:auto !important;
+  overflow:visible !important;
+}
+
+/* ===== 左：期待設定（水平バー） ===== */
+
+/* ★期待設定（absoluteを完全無効化） */
+.level-card .gauge-center{
+  position:static !important;
+  transform:none !important;
+  margin-top:20px;
+  text-align:center;
+  pointer-events:none;
+}
+
+.gauge-value{
+  font-size:44px;
+  font-weight:900;
+}
+
+.gauge-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* ★期待設定の下に最も濃厚・信頼度 */
+.level-card .mini-metrics{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+
+.mini{
+  flex:1;
+  background:#101017;
+  border-radius:14px;
+  padding:10px;
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.mini-label{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.mini-value{
+  font-size:16px;
+  font-weight:800;
+  margin-top:4px;
+}
+
+/* ===== 右：円グラフ ===== */
+
+.pie-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.pie-canvas-wrap{
+  height:190px;
+  min-height:190px;
+}
+
+#pieChart{
+  width:100% !important;
+  height:100% !important;
+  display:block;
+}
+
+.setting-list{
+  list-style:none;
+  margin:0;
+  padding:10px 0 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px 10px;
+  font-size:13px;
+}
+
+.setting-list li{
+  display:flex;
+  justify-content:space-between;
+  opacity:.9;
+}
+
+.setting-list li.zero{ opacity:.35; }
+.setting-list li.high{
+  opacity:1;
+  font-weight:800;
+  color:#60a5fa;
+}
+
+/* ===== スマホ ===== */
+
+@media (max-width:480px){
+  .panel-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .gauge-value{ font-size:34px; }
+
+  .level-card .mini-metrics{
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .pie-canvas-wrap{
+    height:240px;
+    min-height:240px;
+  }
+}
+
+@media (max-width:380px){
+  .counter{ font-size:20px; }
+  .gauge-value{ font-size:30px; }
+}
+
+/* 期待設定ラベルと数字の順番をCSSで強制する */
+.level-card .gauge-center{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+}
+
+/* 「期待設定（ラベル）」を上へ */
+.level-card .gauge-center .gauge-sub{
+  order: 1 !important;
+  margin: 0 0 4px 0 !important;
+}
+
+/* 「数字」を下へ（目立たせる） */
+.level-card .gauge-center .gauge-value{
+  order: 2 !important;
+}
+
+/* ===== gauge-center を通常レイアウトに戻す（最重要） ===== */
+.level-card .gauge-center{
+  position: static !important;   /* absoluteを完全に殺す */
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ラベル → 数字 の順を強制 */
+.level-card .gauge-center .gauge-sub{
+  order: 1 !important;
+  margin-bottom: 4px;
+}
+
+.level-card .gauge-center .gauge-value{
+  order: 2 !important;
+}
